@@ -1,0 +1,23 @@
+table, th, td {
+    border-style:solid  ;border-width: 3px; border-color:palevioletred; border-collapse: collapse;
+    border-bottom-color:blueviolet; border-right-color: lightsalmon; 
+}
+
+.progressbar{
+    background-color:#38444d;
+  width:50%;
+  max-width:400px;
+  height:8px;  
+  margin:auto;
+  margin-bottom:10px;
+  border-radius:15px;
+  position:relative;
+}
+
+.progressline{
+    width:var(--percFin);
+  background-color:rgba(196, 97, 237, 0.88);
+  border-radius:15px;
+  height:100%;  
+  transition:width 0.2s;
+}

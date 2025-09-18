@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: aquamarine; padding: 10px; border: 10px solid plum;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+    <script>
+        setInterval(myTimer, 1000);
+
+        function myTimer(){
+            const date = new Date();
+            document.getElementById("time").innerHTML = date.toLocaleTimeString();
+        }
+
+        function initialize(){
+            numberOutput = document.getElementById("numberout");
+            num=0;
+            display(numberOutput, num);
+            inf = 1;
+            go = 1;
+            const myInterval = null;
+            aQuiz = document.getElementById("quizz");
+            ans = document.getElementById("answer");
+            sum = 0;
+            rig = document.getElementById("right");
+            quiz();
+            percent = 0;
+            setProgress(percent);
+            incmt = document.getElementById("incAmt");
+            display(incmt, inf)
+        }
+
+        function countUp(){
+            num += Math.abs(inf);
+            display(numberOutput, num);
+        }
+        
+        function countDown(){
+            num-= Math.abs(inf);
+            display(numberOutput, num);
+        }
+
+        function display(elem, amt)
+			{
+				elem.innerHTML = amt;
+            }
+        function randomize(){
+            num = parseInt(Math.random() * 1000) + 1;
+            display(numberOutput, num);
+        }
+        
+        //setInterval(count, 500);
+
+        function count(){
+            num += inf;
+            display(numberOutput, num);
+        }
+
+
+        function revCount(){
+            inf*=-1;
+        }
+
+        function countMore(){
+            if(go==1){
+                go = 0;
+                myInterval = setInterval(count, 500);
+            }else if(go==0){
+                go = 1;
+                clearInterval(myInterval);
+            }
+        }
+
+        function incIncrement(){
+            inf ++;
+            display(incmt, inf);
+        }
+
+        function decIncrement(){
+            inf--;
+            display(incmt, inf);
+        }
+
+        function incByTen(){
+            inf += 10;
+            display(incmt, inf);
+        }
+
+        function decByTen(){
+            inf -= 10;
+            display(incmt, inf);
+        }
+
+        function quiz(){
+            
+            let add1 = parseInt(1 + Math.random() * 100);
+            let add2 = parseInt(1 + Math.random() * 100);
+            aQuiz.innerHTML = `What does ${add1} + ${add2} equal?`
+            sum = add1 + add2;
+        }
+
+        function answerQuiz(){
+            answ = parseInt(ans.value);
+            if(answ == sum){
+                rig.innerHTML = "Correct!";
+                percent += 5;
+                setProgress(percent);
+                quiz();
+            }else{
+                rig.innerHTML = "Try again!";
+                if(percent > 0){
+                    percent -= 2.5;
+                    setProgress(percent);
+                }
+            }
+        }
+
+        function setProgress(p){
+            var r = document.querySelector(':root');
+            var per = p;
+            r.style.setProperty('--percFin', per + '%');
+        }
+    </script>
+</head>
+<body onload = "initialize();">
+    <h3 style="display: inline-block;">Time: &nbsp;&nbsp;</h3>
+    <b id = "time" style="display: inline-block;"></b>
+    <hr />
+    <h1 style="display: inline-block;">Num:&nbsp;</h1>
+    <h1 id="numberout" style="display: inline-block;"></h1>
+    <br>
+    <button onclick = "countUp();">Count Up</button>
+    <button onclick = "randomize();">Randomize</button>
+    <button onclick = "countDown();">Count Down</button>
+    <button onclick = "revCount();">Reverse</button>
+    <button onclick = "countMore();">Toggle</button>
+    <br>
+    <button onclick = "incIncrement();">Increase Increment</button>
+    <button onclick = "decIncrement();">Decrease Increment</button>
+    <button onclick = "incByTen();">Increase Incr by 10</button>
+    <button onclick = "decByTen();">Decrease Incr by 10</button>
+    
+    <p id="incAmt"></h2>
+
+    <hr />
+    <p id = "quizz"></p>
+    <form>
+    <label for="answer">Answer:</label><br>
+    <input type="number" id="answer" name="answer"><br>
+    </form>
+    <p id = "right"></p>
+    <button onclick = "answerQuiz();">Check Answer</button>
+    <button onclick = "quiz();">Next Question</button>
+    <hr />
+
+    <table>
+        <tr>
+            <td rowspan = "2">A</td>
+            <td colspan="2">B</td>
+        </tr>
+        <tr>
+            <td>C</td>
+            <td colspan="1">D</td>
+        </tr>
+        <tr>
+            <td colspan="2">E</td>
+            <td>F</td>
+        </tr>
+        <tr>
+            <td>G</td>
+            <td colspan="2">H</td>
+        </tr>
+    </table>
+    <a href="http://127.0.0.1:5500/index.html" style="color:rgb(214, 127, 255)">Introduction</a>
+    <a href="http://127.0.0.1:5500/favorites.html" style="color:rgb(214, 127, 255)">Hobbies</a>
+    <a href="http://127.0.0.1:5500/spots.html" style="color:rgb(214, 127, 255)">Favorite NYC Spots</a>
+    <a href="http://127.0.0.1:5500/skills.html" style="color:rgb(214, 127, 255)">Skills</a>
+        <div class="progressbar" >
+        <div class="progressline"></div>
+    </div>
+
+</body>
+</html>
